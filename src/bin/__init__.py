@@ -409,6 +409,21 @@ async def telegram_forward_message(update: Update, context: ContextTypes.DEFAULT
                 # as Discord handles them well. If it's a text_link, entity_text is the URL.
                 # For text_link, the display text is handled by Telegram; we just pass the URL.
                 processed_parts.append(entity_text)
+            elif entity.type == entity.type.SPOILER:
+                # wrap spoilers in || x ||
+                processed_parts.append("||" + escape_discord_markdown_preserve_urls(entity_text) + "||")
+            elif entity.type == entity.type.STRIKETHROUGH:
+                # wrap strikethrough in ~~ x ~~
+                processed_parts.append("~~" + escape_discord_markdown_preserve_urls(entity_text) + "~~")
+            elif entity.type == entity.type.BOLD:
+                # wrap bold in ** x **
+                processed_parts.append("**" + escape_discord_markdown_preserve_urls(entity_text) + "**")
+            elif entity.type == entity.type.ITALIC:
+                # wrap italics in _ x _
+                processed_parts.append("_" + escape_discord_markdown_preserve_urls(entity_text) + "_")
+            elif entity.type == entity.type.UNDERLINE:
+                # wrap underline in __ x __
+                processed_parts.append("__" + escape_discord_markdown_preserve_urls(entity_text) + "__")
             else:
                 processed_parts.append(escape_discord_markdown_preserve_urls(entity_text))
 
